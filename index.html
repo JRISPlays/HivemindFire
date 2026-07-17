@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hivemind Fire</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="side-nav" aria-label="Quick links">
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Open section menu">☰</button>
+      <div class="menu-panel">
+        <a class="menu-link" href="#top">Home</a>
+        <a class="menu-link" href="#creators">Creators</a>
+        <a class="menu-link" href="#inspiration">Inspiration</a>
+        <a class="menu-link" href="#components">Components List</a>
+        <a class="menu-link" href="#model-blueprint">3D Model & Blueprint</a>
+      </div>
+    </nav>
+
+    <div id="top" class="page">
+      <header id="hero" class="hero">
+        <p class="eyebrow"></p>
+        <h1></h1>
+        <p class="hero-description"></p>
+        <div class="hero-images"></div>
+      </header>
+
+      <section id="video-section" class="video-section">
+        <div class="video-card">
+          <button class="video-toggle" id="videoToggle" type="button" aria-label="Mute video">🔈</button>
+          <video id="loopVideo" autoplay muted loop playsinline poster="">
+            <source src="Firefighter.mp4" type="video/mp4" />
+          </video>
+          <div class="video-copy">
+            <h2></h2>
+            <p></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="creators" class="info-section">
+        <div class="info-grid">
+          <div id="creators-card" class="info-card">
+            <h2></h2>
+            <p></p>
+            <div class="creators-photos">
+              <div class="creators-photo-item">
+                <div class="creators-photo"><img src="DanCastillo.jpg" alt="Dan Castillo" /></div>
+                <div class="creators-photo-label">DanCastillo</div>
+              </div>
+              <div class="creators-photo-item">
+                <div class="creators-photo"><img src="KeithDecena.png" alt="Keith Decena" /></div>
+                <div class="creators-photo-label">KeithDecena</div>
+              </div>
+              <div class="creators-photo-item">
+                <div class="creators-photo"><img src="JamesSibayan.png" alt="James Sibayan" /></div>
+                <div class="creators-photo-label">JamesSibayan</div>
+              </div>
+            </div>
+          </div>
+          <div id="inspiration-card" class="info-card">
+            <h2>Inspiration</h2>
+            <p></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="inspiration" class="info-section">
+        <div class="inspiration-layer">
+          <div id="inspiration-media" class="inspiration-media">
+            <img src="InspirationPic.png" alt="Visual inspiration" />
+            <h3></h3>
+            <p></p>
+          </div>
+          <div id="inspiration-links" class="inspiration-links">
+            <h3></h3>
+            <div class="link-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="components" class="details">
+        <div class="detail-card">
+          <h2>Components</h2>
+          <ul id="price-list" class="price-list"></ul>
+        </div>
+
+        <div class="detail-card">
+          <h2>Specifications</h2>
+          <div id="spec-grid" class="spec-grid"></div>
+        </div>
+      </section>
+
+      <section id="model-blueprint" class="info-section">
+        <div class="info-grid">
+          <div id="model-card" class="info-card">
+            <h2></h2>
+            <div class="model-box">
+              <div class="model-placeholder model-placeholder--videos">
+                <video class="model-video" autoplay muted loop playsinline>
+                  <source src="3dVideoModel.mp4" type="video/mp4" />
+                </video>
+                <video class="model-video" autoplay muted loop playsinline>
+                  <source src="3dModelColored.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+          </div>
+          <div id="blueprint-card" class="info-card">
+            <h2></h2>
+            <div class="blueprint-image-card">
+              <img src="Gemini_Generated_Image_8jbtvb8jbtvb8jbt.png" alt="Blueprint image" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="content.js"></script>
+    <script>
+      const videos = Array.from(document.querySelectorAll('.model-video'));
+
+      if (videos.length) {
+        const longestVideo = videos.reduce((best, video) => {
+          return (video.duration || 0) > (best.duration || 0) ? video : best;
+        }, videos[0]);
+
+        const syncVideos = () => {
+          videos.forEach((video) => {
+            video.currentTime = 0;
+            video.play().catch(() => {});
+          });
+        };
+
+        if (longestVideo) {
+          longestVideo.addEventListener('ended', syncVideos);
+        }
+
+        videos.forEach((video) => {
+          video.addEventListener('loadedmetadata', () => {
+            if (video === longestVideo) {
+              syncVideos();
+            }
+          });
+        });
+      }
+
+      const toggle = document.getElementById("menuToggle");
+      const nav = document.querySelector(".side-nav");
+      const video = document.getElementById("loopVideo");
+      const videoToggle = document.getElementById("videoToggle");
+
+      if (toggle && nav) {
+        toggle.addEventListener("click", () => {
+          const isOpen = nav.classList.toggle("open");
+          toggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        document.querySelectorAll(".menu-link").forEach((link) => {
+          link.addEventListener("click", () => {
+            nav.classList.remove("open");
+            toggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      if (video && videoToggle) {
+        videoToggle.addEventListener("click", () => {
+          video.muted = !video.muted;
+          videoToggle.textContent = video.muted ? "🔈" : "🔊";
+          videoToggle.setAttribute("aria-label", video.muted ? "Mute video" : "Unmute video");
+        });
+      }
+    </script>
+  </body>
+</html>
