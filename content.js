@@ -84,6 +84,14 @@ const content = {
       "Integrated cable routing and cooling channels",
       "Embedded power and connection reference points"
     ]
+  },
+  featureSection: {
+    title: "Built for the field",
+    description: "Designed to keep firefighters focused, connected, and informed in the most demanding conditions through a compact, rugged system that delivers instant awareness when it matters most.",
+    image: {
+      src: "Gemini_Generated_Image_xl6i1sxl6i1sxl6i.png",
+      alt: "Field-ready protective equipment"
+    }
   }
 };
 
@@ -199,6 +207,14 @@ function renderPage() {
 
   const blueprintCard = document.getElementById("blueprint-card");
   blueprintCard.querySelector("h2").textContent = content.blueprint.title;
+
+  const featureSection = document.getElementById("bottom-feature");
+  if (featureSection) {
+    featureSection.querySelector("img").src = content.featureSection.image.src;
+    featureSection.querySelector("img").alt = content.featureSection.image.alt;
+    featureSection.querySelector("h3").textContent = content.featureSection.title;
+    featureSection.querySelector("p").textContent = content.featureSection.description;
+  }
 }
 
 renderPage();
