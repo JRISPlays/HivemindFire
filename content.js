@@ -20,8 +20,8 @@ const content = {
   video: {
     title: "See it in motion",
     description: "This is the depiction of the product in action, showcasing its features and capabilities.",
-    poster: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-    source: "https://www.w3schools.com/html/mov_bbb.mp4"
+    poster: "",
+    source: "Firefighter.mp4"
   },
   creators: {
     title: "Creators",
